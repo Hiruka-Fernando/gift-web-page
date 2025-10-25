@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Memories 💖</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  body {
+    background: linear-gradient(135deg, #ffd6e8, #d8ecff, #fff0f5);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ff5f9e;
+    text-shadow: 0 0 15px #ffc0cb;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ff9db3; }
+    to { text-shadow: 0 0 25px #ff7aa5, 0 0 40px #ff5f9e; }
+  }
+
+  .subtitle {
+    color: #6c757d;
+    font-size: 1.3rem;
+  }
+
+  /* 3D Carousel */
+  .carousel-container {
+    perspective: 1200px;
+    width: 100%;
+    height: 400px;
+    margin-top: 60px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .carousel {
+    width: 250px;
+    height: 300px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    transform: rotateY(0deg);
+    transition: transform 1s ease;
+  }
+
+  .carousel img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 310px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
+    border: 3px solid #fff0f5;
+    backface-visibility: hidden;
+  }
+
+  /* Arrows */
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 182, 193, 0.85);
+    color: #fff;
+    border: none;
+    font-size: 2rem;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+    cursor: pointer;
+    z-index: 2;
+    transition: all 0.3s ease;
+  }
+
+  .arrow:hover {
+    background: #ff4b8e;
+    box-shadow: 0 0 25px #ff8fb5;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .arrow-left { left: calc(25% - 250px); }
+  .arrow-right { right: calc(25% - 250px); }
+
+  /* Buttons */
+  .btn-love {
+    background-color: #ff6fa5;
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: 0.3s;
+    padding: 10px 25px;
+    margin-top: 50px;
+  }
+
+  .btn-love:hover {
+    background-color: #ff4b8e;
+    box-shadow: 0 0 15px #ffb6c1;
+  }
+
+  /* Proposal text */
+  .proposal-message {
+    display: none;
+    margin-top: 40px;
+    font-size: 1.4rem;
+    color: #ff4b8e;
+    font-weight: 600;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    text-align: center;
+    color: #888;
+    margin-top: 60px;
+    font-size: 0.9rem;
+  }
+
+  /* ===================================
+     💡 RESPONSIVE DESIGN ADJUSTMENTS
+     =================================== */
+
+  /* Tablets & smaller laptops */
+  @media (max-width: 992px) {
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+    }
+
+    .carousel-container {
+      height: 350px;
+    }
+
+    .carousel {
+      width: 200px;
+      height: 260px;
+    }
+
+    .carousel img {
+      width: 180px;
+      height: 250px;
+    }
+
+    .arrow-left { left: 40px; }
+    .arrow-right { right: 40px; }
+  }
+
+  /* Mobile landscape / medium phones */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      padding: 0 15px;
+    }
+
+    .carousel-container {
+      height: 320px;
+      margin-top: 40px;
+    }
+
+    .carousel {
+      width: 180px;
+      height: 220px;
+    }
+
+    .carousel img {
+      width: 160px;
+      height: 210px;
+      border-radius: 15px;
+    }
+
+    .arrow {
+      font-size: 1.6rem;
+      width: 40px;
+      height: 40px;
+    }
+
+    .arrow-left { left: 20px; }
+    .arrow-right { right: 20px; }
+
+    .btn-love {
+      margin-top: 40px;
+      padding: 8px 18px;
+      font-size: 0.95rem;
+    }
+
+    .proposal-message {
+      font-size: 1.1rem;
+      padding: 0 20px;
+    }
+  }
+
+  /* Small phones (portrait) */
+  @media (max-width: 576px) {
+    h1 {
+      font-size: 1.8rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+    }
+
+    .carousel-container {
+      height: 250px;
+      margin-top: 30px;
+    }
+
+    .carousel {
+      width: 150px;
+      height: 180px;
+    }
+
+    .carousel img {
+      width: 130px;
+      height: 170px;
+      border-radius: 12px;
+    }
+
+    .arrow {
+      width: 35px;
+      height: 35px;
+      font-size: 1.3rem;
+    }
+
+    .arrow-left { left: 10px; }
+    .arrow-right { right: 10px; }
+
+    .proposal-message {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      font-size: 0.8rem;
+      margin-top: 40px;
+    }
+  }
+  </style>
+</head>
+
+<body>
+  <div class="container py-5 position-relative" style="z-index:1;">
+    <h1>To My Love 💕</h1>
+    <p class="subtitle mb-5">Every heartbeat whispers your name 💌</p>
+
+    <div class="carousel-container">
+      <button class="arrow arrow-left" id="prevBtn">←</button>
+
+      <div class="carousel" id="carousel">
+        <img src="img/img1.jpg">
+        <img src="img/img2.jpg">
+        <img src="img/img3.jpg">
+        <img src="img/img4.jpg">
+        <img src="img/img5.jpg">
+        <img src="img/img6.jpg">
+        <img src="img/img7.jpg">
+        <img src="img/img8.jpg">
+        <img src="img/img9.jpg">
+        <img src="img/img10.jpg">
+      </div>
+
+      <button class="arrow arrow-right" id="nextBtn">→</button>
+    </div>
+
+    <button class="btn btn-love" id="revealBtn">Click Me 💞</button>
+
+    <div class="proposal-message" id="proposalText">
+      <p>From the moment I met you, my world became brighter 🌸 <br>
+      My heart beats only for you 💗 <br><br>
+      Will you be mine forever? 💍</p>
+    </div>
+
+    <footer>Made with endless love by <strong>someone who adores you 💗</strong></footer>
+  </div>
+
+  <script>
+    const carousel = document.getElementById('carousel');
+    const images = carousel.querySelectorAll('img');
+    const numImages = images.length;
+    const radius = 350;
+    let angle = 0;
+    let autoRotate = true;
+
+    // Arrange images in a circle
+    images.forEach((img, i) => {
+      const theta = (360 / numImages) * i;
+      img.style.transform = `rotateY(${theta}deg) translateZ(${radius}px)`;
+    });
+
+    // Auto rotation
+    function rotateCarousel() {
+      if (autoRotate) {
+        angle += 0.3;
+        carousel.style.transform = `rotateY(${angle}deg)`;
+      }
+      requestAnimationFrame(rotateCarousel);
+    }
+    rotateCarousel();
+
+    // Arrows
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      angle -= 360 / numImages;
+      carousel.style.transform = `rotateY(${angle}deg)`;
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      angle += 360 / numImages;
+      carousel.style.transform = `rotateY(${angle}deg)`;
+    });
+
+    // Mouse drag
+    let isDragging = false, startX = 0;
+    document.addEventListener('mousedown', e => {
+      isDragging = true;
+      startX = e.clientX;
+      autoRotate = false;
+    });
+    document.addEventListener('mouseup', () => {
+      isDragging = false;
+      autoRotate = true;
+    });
+    document.addEventListener('mousemove', e => {
+      if (isDragging) {
+        const delta = e.clientX - startX;
+        angle += delta * 0.2;
+        carousel.style.transform = `rotateY(${angle}deg)`;
+        startX = e.clientX;
+      }
+    });
+
+    // Touch drag for mobile
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+      autoRotate = false;
+    });
+    document.addEventListener('touchmove', e => {
+      const delta = e.touches[0].clientX - touchStartX;
+      angle += delta * 0.2;
+      carousel.style.transform = `rotateY(${angle}deg)`;
+      touchStartX = e.touches[0].clientX;
+    });
+    document.addEventListener('touchend', () => {
+      autoRotate = true;
+    });
+
+    // Reveal
+    const revealBtn = document.getElementById('revealBtn');
+    const proposalText = document.getElementById('proposalText');
+    revealBtn.addEventListener('click', () => {
+      proposalText.style.display = 'block';
+      revealBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
